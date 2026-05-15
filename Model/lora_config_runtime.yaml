@@ -1,0 +1,26 @@
+model: ./mistral-mlx
+data: ./data
+adapter_path: ./adapters
+
+train: true
+iters: 2162
+batch_size: 1
+grad_accumulation_steps: 32
+grad_checkpoint: true
+num_layers: 16
+max_seq_length: 512
+
+# This is the PEAK learning rate the scheduler will target
+learning_rate: 1.0e-05
+
+lr_schedule:
+  name: cosine_decay
+  warmup: 200
+  warmup_init: 1.0e-06
+  # Ensure these are passed as a simple list: [decay_steps, end_lr]
+  arguments: [1.0e-05, 2162, 1.0e-06]
+
+steps_per_report: 50
+steps_per_eval: 500
+val_batches: 25
+save_every: 500

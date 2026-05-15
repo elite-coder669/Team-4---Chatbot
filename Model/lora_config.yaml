@@ -1,0 +1,62 @@
+# adapter_path: ./adapters
+# model: ./gemma2-mlx
+# data: ./data
+
+# # ── Training ──────────────────────────────────────────────
+# train: true
+# iters: 6486             # 3 epochs: ~69,387 train rows / effective_batch(32) * 3
+#                         # update this from data_summary.txt if your row count differs
+# batch_size: 2
+# grad_accumulation_steps: 16   # effective batch = 32
+# grad_checkpoint: true
+# num_layers: 16
+# max_seq_length: 500
+
+# # ── Learning Rate + Scheduler ─────────────────────────────
+# learning_rate: 1.0e-04
+
+# lr_schedule:
+#   name: cosine_decay
+#   warmup: 200           # warmup steps — ~3% of total iters, standard practice
+#   warmup_init: 1.0e-06  # start from small positive LR, NOT 0.0
+#                         # 0.0 warmup_init causes numerical instability → negative loss
+#   arguments:
+#     - 6486              # total_steps — must match iters above
+#     - 1.0e-06           # final LR at end of cosine decay
+
+# # ── Logging + Checkpointing ───────────────────────────────
+# steps_per_report: 100
+# steps_per_eval: 500
+# val_batches: 25
+# save_every: 500
+adapter_path: ./adapters
+model: ./llama-mlx
+data: ./data
+
+# ── Training ──────────────────────────────────────────────
+train: true
+iters: 6486             # 3 epochs: ~69,387 train rows / effective_batch(32) * 3
+                        # update this from data_summary.txt if your row count differs
+batch_size: 2
+grad_accumulation_steps: 16   # effective batch = 32
+grad_checkpoint: true
+num_layers: 16          # Mistral-7B has 32 layers total; LoRA on 16 (50%)
+max_seq_length: 500
+
+# ── Learning Rate + Scheduler ─────────────────────────────
+learning_rate: 1.0e-04
+
+lr_schedule:
+  name: cosine_decay
+  warmup: 200           # warmup steps — ~3% of total iters, standard practice
+  warmup_init: 1.0e-06  # start from small positive LR, NOT 0.0
+                        # 0.0 warmup_init causes numerical instability → negative loss
+  arguments:
+    - 6486              # total_steps — must match iters above
+    - 1.0e-06           # final LR at end of cosine decay
+
+# ── Logging + Checkpointing ───────────────────────────────
+steps_per_report: 100
+steps_per_eval: 500
+val_batches: 25
+save_every: 500

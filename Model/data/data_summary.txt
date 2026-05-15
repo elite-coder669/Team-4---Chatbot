@@ -1,0 +1,32 @@
+Data Summary — V2 prompt/completion format
+═══════════════════════════════════════════════════════
+Source:           facebook/empathetic_dialogues (HuggingFace)
+Format:           V2 autonomous (response_emotions in completion)
+Model:            Mistral-7B-Instruct-v0.3
+EOS token:        </s>
+Split strategy:   by conv_id (no conversation leaks)
+
+Rows:
+  Train:          23065
+  Valid:          4259
+  Test:           4011
+
+Sequence length (chars):
+  p50:            416
+  p90:            574
+  max:            1334
+
+Recommended --max-seq-length:             512
+Recommended --iters (3 epochs, batch 32): 2162
+
+Sample record:
+───────────────────────────────────────────────────────
+PROMPT:
+Situation: My girlfriend got me a toad today! I was so shocked and happy!
+User Emotion: <curiosity:high> <neutral:low> <confusion:low> <approval:low> <annoyance:low>
+User: Do you like toads?
+Assistant: 
+
+COMPLETION:
+<joy:high> <excitement:low> <approval:low> I do! I was so happy when I opened the box and that fat mofo jumped out!</s>
+═══════════════════════════════════════════════════════

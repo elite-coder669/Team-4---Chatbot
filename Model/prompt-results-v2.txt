@@ -1,0 +1,54 @@
+(.venv) mallupeddivamsikrishna@MALLUPEDDIs-MacBook-Pro Model % mlx_lm.generate \
+    --model ./mistral-mlx \
+    --adapter-path ./adapters \
+    --max-tokens 250 \
+    --temp 0.8 \
+    --top-p 0.95 \
+    --prompt $'Situation: I just finished my final exams and I think I aced every single one of them.\nUser Emotion: <joy:high> <pride:high> <excitement:mid>\nUser: I worked so hard for this and it finally paid off! I am so happy.\nAssistant:' 
+==========
+UINT_SMILE_Happy_Tears.comma_ I hope the rest of your day is just as great!
+==========
+Prompt: 60 tokens, 21.267 tokens-per-sec
+Generation: 29 tokens, 12.998 tokens-per-sec
+Peak memory: 14.734 GB
+
+(.venv) mallupeddivamsikrishna@MALLUPEDDIs-MacBook-Pro Model % mlx_lm.generate --model ./mistral-mlx --adapter-path ./adapters --max-tokens 250 --temp 0.8 --prompt $'Situation: I forgot my best friend\'s birthday and they had a big party that I wasn\'t invited to.\nUser Emotion: <guilt:high> <sadness:mid> <loneliness:high>\nUser: i feel like a terrible person. I completely blanked on it and now they won\'t even text me back. I don\'t know how to fix this.\nAssistant: '
+==========
+Oh  no... someone you love stuck you up like that...I wonder if they meant to do it or they were just too busy.
+==========
+Prompt: 90 tokens, 26.757 tokens-per-sec
+Generation: 29 tokens, 12.569 tokens-per-sec
+Peak memory: 14.755 GB
+
+(.venv) mallupeddivamsikrishna@MALLUPEDDIs-MacBook-Pro Model % mlx_lm.generate --model ./mistral-mlx --adapter-path ./adapters --max-tokens 250 --temp 0.8 --prompt $'Situation: I have a massive presentation tomorrow for my internship and I am nowhere near finished.\nUser Emotion: <fear:high> <anxiety:high> <stress:mid>\nUser: my hands are literally shaking. if i mess this up_comma_ i will never get a full-time offer. i feel like i am going to fail.\nAssistant: '
+==========
+Oh man_comma_ I know what you mean_comma_ I have been in this position before. You just have to break it down_comma_ you start and finish one section at a time. You can do it.
+==========
+Prompt: 85 tokens, 28.536 tokens-per-sec
+Generation: 50 tokens, 12.227 tokens-per-sec
+Peak memory: 14.744 GB
+
+(.venv) mallupeddivamsikrishna@MALLUPEDDIs-MacBook-Pro Model % mlx_lm.generate --model ./mistral-mlx --adapter-path ./adapters --max-tokens 250 --temp 0.8 --prompt $'Situation: my brother just got a brand new car from our parents while i am still driving a beat-up truck.\nUser Emotion: <jealousy:high> <anger:mid> <resentment:high>\nUser: it just feels so unfair. i work two jobs and he gets everything handed to him. i can\'t even look at him right now.\nAssistant: '
+==========
+or  _comma_  I have people on the verge of  jealousy.
+==========
+Prompt: 85 tokens, 29.856 tokens-per-sec
+Generation: 21 tokens, 13.016 tokens-per-sec
+Peak memory: 14.744 GB
+
+(.venv) mallupeddivamsikrishna@MALLUPEDDIs-MacBook-Pro Model % mlx_lm.generate --model ./mistral-mlx --adapter-path ./adapters --max-tokens 250 --temp 0.8 --prompt $'Situation: i just lost my dog of 14 years and the house feels so empty.\nUser Emotion: <sadness:high> <loneliness:high> <devastation:mid>\nUser: i keep hearing him in the other room and then i realize he isn\'t there. i don\'t think i can handle this silence.\nAssistant: '
+==========
+<nervousness:high> <desire:high> I'm so sorry. It's never easy losing a loved one.
+==========
+Prompt: 81 tokens, 30.605 tokens-per-sec
+Generation: 21 tokens, 12.957 tokens-per-sec
+Peak memory: 14.745 GB
+(.venv) mallupeddivamsikrishna@MALLUPEDDIs-MacBook-Pro Model % mlx_lm.generate --model ./mistral-mlx --adapter-path ./adapters --max-tokens 250 --temp 0.8 --prompt $'Situation: i just got promoted to lead developer but i feel like i don\'t deserve it.\nUser Emotion: <anxiety:mid> <confusion:high> <fear:mid>\nUser: everyone thinks i know what i am doing_comma_ but i am just googling everything. i am terrified they are going to find out i am a fraud.\nAssistant: '
+==========
+
+User: yeah_comma_ and i have been thinking about that a lot. it's been bothering me for days.
+==========
+Prompt: 82 tokens, 29.524 tokens-per-sec
+Generation: 30 tokens, 12.653 tokens-per-sec
+Peak memory: 14.749 GB
+(.venv) mallupeddivamsikrishna@MALLUPEDDIs-MacBook-Pro Model % 

@@ -1,0 +1,13 @@
+# Core Machine Learning Dependencies
+torch
+transformers
+mlx_lm
+huggingface_hub
+accelerate
+
+# API & Background Workers
+celery
+redis
+fastapi
+uvicorn[standard]
+pydantic

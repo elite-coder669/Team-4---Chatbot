@@ -1,0 +1,97 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+// This is your connected memory architecture
+
+model User {
+  id        String   @id @default(cuid()) // Prepared for Clerk strings
+  name      String
+  email     String   @unique
+  password  String?  // Keep optional for Social Login
+
+  // --- RELATIONS ---
+  // A User has many chat sessions
+  chatSessions    ChatSession[]
+  // A User has many rolling messages
+  rollingMemories RollingMemory[]
+  // A User has many lookup summaries
+  lookupMemories  LookupMemory[]
+  // A User has ONE global state/ledger
+  ledger          LedgerMemory?
+
+  createdAt DateTime @default(now())
+}
+
+model ChatSession {
+  id        String   @id @default(cuid())
+  title     String   @default("New Chat")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  rollingMemories RollingMemory[]
+  lookupMemories  LookupMemory[]
+}
+
+model RollingMemory {
+  id        String   @id @default(cuid())
+  timestamp DateTime @default(now())
+  message   String   @db.Text
+  assistantReply String? @db.Text
+  emotion   String
+  intensity Int
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model LookupMemory {
+  id         String   @id @default(cuid())
+  
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  startTime  DateTime
+  endTime    DateTime
+  
+  summary    String   @db.Text
+  emotion    String   // Dominant emotion of this period
+  intensity  Int      // Average intensity
+}
+
+model LedgerMemory {
+  id            String   @id @default(cuid())
+  
+  // 1-to-1 relationship: Each user has exactly one "state"
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Captures the most recent lookup range distilled
+  lastLookupAt  DateTime @default(now())
+  
+  // Stored as an array for the "Trend Sequence" you sketched
+  emotions      String[] 
+  trendSequence Float[]  // Numerical emotional path (e.g., [0.8, 0.4, -0.2])
+  
+  updatedAt     DateTime @updatedAt
+}
