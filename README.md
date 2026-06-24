@@ -21,6 +21,30 @@ An empathetic AI chatbot that detects user emotions and responds with context-aw
 
 ## How it works
 
+```mermaid
+sequenceDiagram
+    participant User
+    participant Next as Next.js (Vercel)
+    participant Clerk
+    participant DB as Neon PostgreSQL
+    participant Mac as Mac Backend
+    
+    User->>Next: Types message
+    Next->>Clerk: Verify session
+    Clerk-->>Next: Authenticated
+    Next->>Next: Tag emotion (RoBERTa / fallback)
+    Next->>DB: Save to RollingMemory
+    Next->>DB: Build context (Rolling → Lookup → Ledger)
+    Next->>Mac: POST /chat (emotion + context)
+    activate Mac
+    Mac->>Mac: Llama-3.1 + LoRA generates reply
+    Mac-->>Next: Response text
+    deactivate Mac
+    Next->>DB: Persist reply + emotion metadata
+    Next->>Next: Trigger distillation if threshold met
+    Next-->>User: Display reply
+```
+
 1. User types a message → emotion is classified (RoBERTa, fallback to keyword matching)
 2. Three-tier memory system activates: RollingMemory (raw messages) → LookupMemory (summarized blocks) → LedgerMemory (emotional trend tracking)
 3. A context-aware prompt is built — the AI knows the user's emotional history and current state
@@ -40,14 +64,31 @@ If the model backend is unavailable (tunnel down, GPU busy), the user still gets
 
 ## Architecture
 
-```
-Browser → Next.js (Vercel) → Clerk Auth → API Route
-  ├── Emotion Tagger → SamLowe RoBERTa API (fallback: regex)
-  ├── Memory System → Prisma → Neon PostgreSQL
-  └── Model Client → Cloudflare Tunnel → Mac Backend
-                                         ├── FastAPI
-                                         ├── Celery + Redis
-                                         └── MLX (Llama-3.1 + LoRA)
+```mermaid
+flowchart TD
+    subgraph Web["Web Layer (Vercel)"]
+        A[Browser] --> B[Next.js]
+        B --> C[Clerk Auth]
+        C --> D[API Route]
+    end
+    
+    subgraph Services["Services"]
+        D --> E[Emotion Tagger]
+        D --> F[Memory System]
+        D --> G[Model Client]
+        E --> H{Available?}
+        H -->|Yes| I[SamLowe RoBERTa]
+        H -->|No| J[Regex Fallback]
+        F --> K[Prisma ORM]
+        K --> L[(Neon PostgreSQL)]
+    end
+    
+    subgraph Backend["Mac Backend (Local)"]
+        G --> M[Cloudflare Tunnel]
+        M --> N[FastAPI]
+        N --> O[Celery + Redis]
+        O --> P[MLX: Llama-3.1 + LoRA]
+    end
 ```
 
 ## What this demonstrates
