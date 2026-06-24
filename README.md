@@ -1,5 +1,12 @@
 # SoulAI — Emotion-Aware AI Chatbot
 
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)
+![MLX](https://img.shields.io/badge/MLX-Apple%20Silicon-orange)
+![Llama](https://img.shields.io/badge/Llama-3.1--8B-9cf)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+
 An empathetic AI chatbot that detects user emotions and responds with context-aware, caring replies. Runs a fine-tuned Llama-3.1-8B model locally on Apple Silicon.
 
 ## Stack
