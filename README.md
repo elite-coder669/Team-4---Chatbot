@@ -1,4 +1,4 @@
-# TheCubeFactory — Emotion-Aware AI Chatbot
+# SoulAI — Emotion-Aware AI Chatbot
 
 An empathetic AI chatbot that detects user emotions and responds with context-aware, caring replies. Runs a fine-tuned Llama-3.1-8B model locally on Apple Silicon.
 
